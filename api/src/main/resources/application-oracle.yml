@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:FINDB
+    driver-class-name: oracle.jdbc.OracleDriver
+    username: finledger_app
+    password: ${ORACLE_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.OracleDialect
+
+  sql:
+    init:
+      mode: never
+
+  h2:
+    console:
+      enabled: false
+
+logging:
+  level:
+    com.finledger: INFO
+    org.hibernate.SQL: WARN

@@ -1,0 +1,78 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+
+# Maven Wrapper script for Unix-like systems
+# Downloads Maven if not present, then runs it
+
+set -e
+
+# Determine the directory of this script
+if [ -z "$MAVEN_PROJECTBASEDIR" ]; then
+  SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+  MAVEN_PROJECTBASEDIR="$SCRIPT_DIR"
+fi
+
+MAVEN_WRAPPER_PROPERTIES="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+# Read distribution URL from properties
+if [ -f "$MAVEN_WRAPPER_PROPERTIES" ]; then
+  MAVEN_DIST_URL=$(grep 'distributionUrl' "$MAVEN_WRAPPER_PROPERTIES" | cut -d'=' -f2- | tr -d '\r')
+fi
+
+if [ -z "$MAVEN_DIST_URL" ]; then
+  MAVEN_DIST_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.6/apache-maven-3.9.6-bin.zip"
+fi
+
+# Maven installation directory
+MAVEN_HOME="${HOME}/.m2/wrapper/dists/apache-maven-3.9.6"
+
+if [ ! -d "$MAVEN_HOME/bin" ]; then
+  echo "Downloading Maven from $MAVEN_DIST_URL..."
+  MAVEN_TMPDIR=$(mktemp -d)
+  MAVEN_ZIP="$MAVEN_TMPDIR/maven.zip"
+
+  if command -v curl > /dev/null 2>&1; then
+    curl -fsSL -o "$MAVEN_ZIP" "$MAVEN_DIST_URL"
+  elif command -v wget > /dev/null 2>&1; then
+    wget -q -O "$MAVEN_ZIP" "$MAVEN_DIST_URL"
+  else
+    echo "Error: Neither curl nor wget found. Please install one of them."
+    exit 1
+  fi
+
+  echo "Extracting Maven..."
+  mkdir -p "$(dirname "$MAVEN_HOME")"
+  unzip -q "$MAVEN_ZIP" -d "$MAVEN_TMPDIR"
+  mv "$MAVEN_TMPDIR/apache-maven-3.9.6" "$MAVEN_HOME"
+  rm -rf "$MAVEN_TMPDIR"
+  echo "Maven installed to $MAVEN_HOME"
+fi
+
+MVN_CMD="$MAVEN_HOME/bin/mvn"
+
+# Use JAVA_HOME if set
+if [ -n "$JAVA_HOME" ]; then
+  JAVA_CMD="$JAVA_HOME/bin/java"
+else
+  JAVA_CMD="java"
+fi
+
+export MAVEN_PROJECTBASEDIR
+exec "$MVN_CMD" "$@"

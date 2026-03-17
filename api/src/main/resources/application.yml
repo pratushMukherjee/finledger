@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: finledger
+
+  datasource:
+    url: jdbc:h2:mem:finledger;MODE=Oracle;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: YTlmNjRhMzItZjE5OC00NjJhLWI2ZGMtOWRlYTk3YzVlMDdkLWZpbmxlZGdlci1zZWNyZXQta2V5LTIwMjQ=
+    expiration-ms: 86400000
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    com.finledger: INFO
+    org.springframework.security: WARN
